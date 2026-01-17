@@ -3,7 +3,7 @@
 // Change BASE_URL here and it updates everywhere!
 // ========================================
 
-export const API_BASE_URL = 'http://localhost:3112';
+export const API_BASE_URL = 'https://portfolio-for-student-backend.vercel.app';
 
 // ========================================
 // API Endpoints Constants
