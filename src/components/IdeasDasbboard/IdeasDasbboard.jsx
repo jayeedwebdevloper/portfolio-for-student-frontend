@@ -47,11 +47,17 @@ const IdeasDasbboard = () => {
 	});
 
 	const postData = async (data) => {
+		// Validate that a file is selected
+		if (!fileName) {
+			toast.error("Please upload a photo");
+			return;
+		}
+
 		setSpinner(true);
 
 		const formData = new FormData();
-		formData.append("ideaTitle", data.title);
-		formData.append("ideaDescription", data.description);
+		formData.append("title", data.title);
+		formData.append("description", data.description);
 		formData.append("ideaOneTitle", data.ideaOneTitle);
 		formData.append("ideaOneDescription", data.ideaOneDescription);
 		formData.append("ideaTwoTitle", data.ideaTwoTitle);
@@ -60,9 +66,7 @@ const IdeasDasbboard = () => {
 		formData.append("ideaThreeDescription", data.ideaThreeDescription);
 		formData.append("ideaFourTitle", data.ideaFourTitle);
 		formData.append("ideaFourDescription", data.ideaFourDescription);
-		if (fileName) {
-			formData.append("file", fileName);
-		}
+		formData.append("photo", fileName); // Required field
 
 		try {
 			const result = await API.ideas.create(formData);
@@ -75,6 +79,7 @@ const IdeasDasbboard = () => {
 			}
 		} catch (error) {
 			setSpinner(false);
+			console.error("Error details:", error);
 			toast.error("Error posting idea data");
 		}
 	};

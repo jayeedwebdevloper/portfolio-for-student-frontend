@@ -35,15 +35,19 @@ const PortfolioDashboard = () => {
 	};
 
 	const postData = async (data) => {
+		// Validate that a file is selected
+		if (!fileName) {
+			toast.error("Please upload a photo");
+			return;
+		}
+
 		setSpinner(true);
 
 		const formData = new FormData();
-		formData.append("portfolioTitle", data.title);
-		formData.append("portfolioCategory", data.category);
-		formData.append("portfolioDescription", data.description);
-		if (fileName) {
-			formData.append("file", fileName);
-		}
+		formData.append("title", data.title);
+		formData.append("category", data.category);
+		formData.append("description", data.description);
+		formData.append("photo", fileName); // Required field
 
 		try {
 			const result = await API.portfolio.create(formData);
@@ -56,6 +60,7 @@ const PortfolioDashboard = () => {
 			}
 		} catch (error) {
 			setSpinner(false);
+			console.error("Error details:", error);
 			toast.error("Error posting portfolio data");
 		}
 	};

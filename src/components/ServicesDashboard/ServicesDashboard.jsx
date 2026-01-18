@@ -35,14 +35,18 @@ const ServicesDashboard = () => {
 	};
 
 	const postData = async (data) => {
+		// Validate that a file is selected
+		if (!fileName) {
+			toast.error("Please upload an icon");
+			return;
+		}
+
 		setSpinner(true);
 
 		const formData = new FormData();
-		formData.append("serviceTitle", data.title);
-		formData.append("serviceDescription", data.description);
-		if (fileName) {
-			formData.append("file", fileName);
-		}
+		formData.append("title", data.title);
+		formData.append("description", data.description);
+		formData.append("icon", fileName); // Required field
 
 		try {
 			const result = await API.service.create(formData);
@@ -55,6 +59,7 @@ const ServicesDashboard = () => {
 			}
 		} catch (error) {
 			setSpinner(false);
+			console.error("Error details:", error);
 			toast.error("Error posting service data");
 		}
 	};

@@ -35,15 +35,19 @@ const AboutDashboard = () => {
 	};
 
 	const postData = async (data) => {
+		// Validate that a file is selected
+		if (!fileName) {
+			toast.error("Please upload a photo");
+			return;
+		}
+
 		setSpinner(true);
 
 		const formData = new FormData();
-		formData.append("aboutTitle", data.title);
-		formData.append("aboutDescription", data.description);
-		formData.append("aboutEmail", data.email);
-		if (fileName) {
-			formData.append("file", fileName);
-		}
+		formData.append("title", data.title);
+		formData.append("description", data.description);
+		formData.append("email", data.email);
+		formData.append("photo", fileName); // Required field
 
 		try {
 			const result = await API.about.create(formData);
@@ -56,6 +60,7 @@ const AboutDashboard = () => {
 			}
 		} catch (error) {
 			setSpinner(false);
+			console.error("Error details:", error);
 			toast.error("Error posting about data");
 		}
 	};
